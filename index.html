@@ -95,8 +95,19 @@ section{margin-bottom:72px}
   text-shadow:0 .4px 0 rgba(0,0,0,.25),0 -.4px 0 rgba(255,255,255,.18);pointer-events:none}
 .embroid.long{font-size:5.2cqw}
 .photo.mock{background:#ededeb}
-.band{position:relative;margin-top:10px;background:#ededeb;border-radius:14px;overflow:hidden;aspect-ratio:16/11}
-.band img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block}
+.pair figure{margin:0}
+.pair.is-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.bimg{background:#ededeb;border-radius:14px;overflow:hidden;aspect-ratio:760/675}
+.bimg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;transform:scale(1.12)}
+.band{position:relative}
+.plus{position:absolute;left:-7px;top:calc(50% - 22px);transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper,#fff);font:700 28px/33px var(--sans);text-align:center;z-index:2}
+.pair figcaption{text-align:center;margin-top:8px;font:700 21px/1.05 var(--hand)}
+.pair figcaption small{display:block;font:600 11px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.setbadge{display:inline-block;background:var(--ink);color:var(--paper,#fff);border-radius:999px;padding:5px 16px;font:700 22px/1.1 var(--hand);margin-bottom:12px}
+.q .th.duo{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#e2e1dc}
+.q .th.duo img{background:#ededeb}
+.q .th.duo img.bd{object-position:50% 52%;transform:scale(1.25);transform-origin:50% 52%}
+.q .tag-set{display:inline-block;margin:6px auto 0;font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper,#fff);border-radius:999px;padding:4px 8px}
 .q .t small{display:block;font-size:15px;color:#5f5f5c;margin-top:3px}
 .photo.flat{background:var(--cap);aspect-ratio:760/490;border-radius:14px}
 .photo.flat .embroid{left:50%;top:50%;width:70%;transform:translate(-50%,-50%);font-size:9cqw}
@@ -168,6 +179,8 @@ form{display:grid;gap:14px}
 /* spec */
 .spec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;border-top:1.5px solid var(--ink);padding-top:22px}
 .spec h3{font-size:30px;margin-bottom:6px}
+#darky .spec{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+@media (max-width:860px){#darky .spec{grid-template-columns:minmax(0,1fr)}}
 .spec ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .spec li{padding-left:22px;position:relative}
 .spec li::before{content:"–";position:absolute;left:0;font-family:var(--hand);font-weight:700}
@@ -245,11 +258,21 @@ footer .hand{font-size:30px;color:var(--ink)}
     </div>
     <div class="config">
       <div class="preview" aria-live="polite">
-        <div class="photo" id="photo">
-          <img id="capImg" alt="" width="760" height="490">
-          <span class="embroid" id="capText" aria-hidden="true"></span>
+        <div class="setbadge" id="setBadge" hidden>Set kšiltovka + šátek pro psa · 590 Kč</div>
+        <div class="pair" id="pair">
+          <figure class="pf">
+            <div class="photo" id="photo">
+              <img id="capImg" alt="" width="760" height="490">
+              <span class="embroid" id="capText" aria-hidden="true"></span>
+            </div>
+            <figcaption id="capL" hidden></figcaption>
+          </figure>
+          <figure class="pf band" id="bandWrap" hidden>
+            <div class="bimg"><img id="bandImg" alt="" width="640" height="540"></div>
+            <span class="plus" aria-hidden="true">+</span>
+            <figcaption id="bandL"></figcaption>
+          </figure>
         </div>
-        <div class="band" id="bandWrap" hidden><img id="bandImg" alt="" width="640" height="540"></div>
         <p class="pvnote" id="pvNote">Orientační náhled, fotka výšivky v této barvě se připravuje.</p>
         <div class="meta"><span id="pvQuote"><b></b></span><span id="pvColor"></span></div>
       </div>
@@ -398,6 +421,11 @@ footer .hand{font-size:30px;color:var(--ink)}
         <h3>Dárek pro markeťáka</h3>
         <p style="margin:0 0 10px">Dárek pro markeťáka, social media manažerku nebo celý marketingový tým: Kampaň běží. Já taky., final_final_v7.pdf, Dosah: 3 lidi a máma. nebo Algoritmus mě nemá rád. Ideální po spuštění kampaně nebo na vánoční večírek.</p>
         <a href="darek-pro-marketaka.html">Dárek pro markeťáka →</a>
+      </div>
+      <div>
+        <h3>Dárek pro pejskaře</h3>
+        <p style="margin:0 0 10px">Set pro páníčka a psa: kšiltovka s hláškou a k ní šátek pro psa s odpovědí. Poslouchá na slovo. / Na slovo „salám“., Ke mně! / Za chvíli. nebo Kdo snědl ten řízek? / Kočka. Set za 590 Kč, pod stromeček i k narozeninám.</p>
+        <a href="darek-pro-pejskare.html">Dárek pro pejskaře →</a>
       </div>
     </div>
   </section>
@@ -556,8 +584,13 @@ footer .hand{font-size:30px;color:var(--ink)}
     b.type="button"; b.className="q"; b.id="quote-"+i; b.dataset.i=i; b.dataset.role=q.p;
     b.innerHTML = '<span class="th"></span><span class="t"></span>';
     b.querySelector(".t").textContent = q.t;
-    if (q.set) { const sm=document.createElement("small"); sm.textContent="šátek: "+q.b; b.querySelector(".t").appendChild(sm); }
-    const ti = document.createElement("img"); ti.alt = "Kšiltovka s nápisem " + q.t; ti.loading = "lazy"; b.querySelector(".th").appendChild(ti);
+    if (q.set) { const sm=document.createElement("small"); sm.textContent="+ šátek: "+q.b; b.querySelector(".t").appendChild(sm); }
+    const ti = document.createElement("img"); ti.alt = "Kšiltovka s nápisem " + q.t; ti.loading = "lazy"; ti.className="cp"; b.querySelector(".th").appendChild(ti);
+    if (q.set) {
+      const th=b.querySelector(".th"); th.classList.add("duo");
+      const bi=document.createElement("img"); bi.className="bd"; bi.alt="Šátek pro psa s nápisem "+q.b; bi.loading="lazy"; th.appendChild(bi);
+      const tg=document.createElement("span"); tg.className="tag-set"; tg.textContent="set kšiltovka + šátek"; b.insertBefore(tg, b.querySelector(".t"));
+    }
     b.addEventListener("click", () => { state.q=i; render(); });
     qWrap.appendChild(b);
   });
@@ -605,13 +638,16 @@ footer .hand{font-size:30px;color:var(--ink)}
       const i = +b.dataset.i;
       b.hidden = b.dataset.role !== role;
       b.setAttribute("aria-pressed", i===state.q);
-      const ti = b.querySelector(".th img"), m = (MOCKUPS[i]||{})[state.c];
+      const ti = b.querySelector(".th img.cp"), m = (MOCKUPS[i]||{})[state.c];
       if (ti && m && ti.getAttribute("src") !== m) ti.src = m;
+      const bi = b.querySelector(".th img.bd");
+      if (bi) { const bs = BAND_IMG(i)+state.b+".jpg"; if (bi.getAttribute("src") !== bs) bi.src = bs; }
     });
     document.querySelectorAll(".sw:not(.bsw)").forEach((b,i)=>b.setAttribute("aria-pressed", i===state.c));
     document.querySelectorAll(".bsw").forEach((b,i)=>b.setAttribute("aria-pressed", i===state.b));
     const isSet = !!QUOTES[state.q].set;
-    $("bandGroup").hidden = !isSet; $("bandWrap").hidden = !isSet;
+    $("bandGroup").hidden = !isSet; $("bandWrap").hidden = !isSet; $("capL").hidden = !isSet; $("setBadge").hidden = !isSet;
+    $("pair").classList.toggle("is-set", isSet);
     $("qtyLabel").textContent = (isSet ? "5" : "4") + " · Počet";
     $("unitPrice").textContent = priceOf(state.q);
     if (isSet) {
@@ -619,6 +655,8 @@ footer .hand{font-size:30px;color:var(--ink)}
       const bi = $("bandImg"), bs = BAND_IMG(state.q)+state.b+".jpg";
       if (bi.getAttribute("src") !== bs) bi.src = bs;
       bi.alt = "Šátek pro psa v barvě " + BANDS[state.b][0] + " s nápisem " + QUOTES[state.q].b;
+      $("capL").innerHTML = "<small>na tobě</small>"; $("capL").append(QUOTES[state.q].t);
+      $("bandL").innerHTML = "<small>na psovi</small>"; $("bandL").append(QUOTES[state.q].b);
     }
     const [name,hex,img,thread] = COLORS[state.c];
     $("colorName").textContent = name;
@@ -635,7 +673,7 @@ footer .hand{font-size:30px;color:var(--ink)}
     t.textContent = q; t.style.color = thread;
     t.classList.toggle("long", q.length > 17);
     $("pvNote").hidden = !!mock;
-    $("pvQuote").firstChild.textContent = QUOTES[state.q].t;
+    $("pvQuote").firstChild.textContent = isSet ? "Set za 590 Kč" : QUOTES[state.q].t;
     $("pvColor").textContent = isSet ? name + " + šátek " + BANDS[state.b][0].toLowerCase() : name;
     $("qOut").textContent = state.n;
   }
