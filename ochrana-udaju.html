@@ -7,11 +7,15 @@
 <meta name="description" content="Jak mám capacitu zpracovává osobní údaje z rezervací kšiltovek: správce, účel, doba uchování, zpracovatelé a vaše práva.">
 <link rel="canonical" href="https://mamcapacitu.cz/ochrana-udaju.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/mamcapacitu.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:"MamCapacitu";src:url("fonts/mamcapacitu.woff2") format("woff2");font-display:swap}
+html{font-synthesis:none}
+
 :root{--paper:#fff;--ink:#141414;--muted:#5f5f5c;--line:#e2e1dc;
-  --hand:"Amatic SC","Segoe Print",cursive;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+  --hand:"MamCapacitu","Amatic SC","Segoe Print",cursive;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#131313;--ink:#f2f0ea;--muted:#a8a69f;--line:#333230;color-scheme:dark}}
 :root[data-theme="dark"]{--paper:#131313;--ink:#f2f0ea;--muted:#a8a69f;--line:#333230;color-scheme:dark}
 *{box-sizing:border-box}
@@ -19,7 +23,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:68ch;margin:0 auto;padding-block:32px 56px}
 a{color:inherit}
-h1,h2{font-family:var(--hand);font-weight:700;letter-spacing:.03em;line-height:1.05;margin:0;text-wrap:balance}
+h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,8vw,64px);margin-bottom:8px}
 h2{font-size:30px;margin-top:30px;margin-bottom:6px;border-top:1.5px solid var(--ink);padding-top:16px}
 p,ul{margin:0 0 10px}
