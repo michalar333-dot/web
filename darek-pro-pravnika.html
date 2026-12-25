@@ -32,11 +32,19 @@ p,ul{margin:0 0 10px}
 ul{padding-left:20px}
 .muted{color:var(--muted);font-size:14px}
 .back{display:inline-block;margin-bottom:24px;font:700 22px var(--hand);text-decoration:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hw img{height:1em;width:auto;vertical-align:top;margin:0 .26em .08em 0;display:inline-block}
+.hw img:last-child{margin-right:0}
+.hwh{line-height:1.08}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hw img{filter:invert(.94)}}
+:root[data-theme="dark"] .hw img{filter:invert(.94)}
 </style>
 <style>
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
-.card{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.card{display:block;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card .go{display:inline-block;margin-top:8px;font:700 22px/1 var(--hand);border-bottom:1.5px solid currentColor}
+.card > img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
 .card div{padding:10px 12px}
 .card h3{font:700 26px/1.05 var(--hand);margin:0 0 4px}
 .card p{margin:0;font-size:15px;color:var(--muted)}
@@ -46,16 +54,16 @@ ul{padding-left:20px}
 <body>
 <main>
   <a class="back" href="index.html">← mám capacitu</a>
-  <h1>Dárek pro právníka</h1>
+  <h1 class="hwh"><span class="vh">Dárek pro právníka</span><span class="hw" aria-hidden="true"><img src="img/h/ba6df91f75.svg" alt="" width="226" height="100"><img src="img/h/60f9274ca0.svg" alt="" width="132" height="100"><img src="img/h/d0cec49568.svg" alt="" width="343" height="100"></span></h1>
   <p>Hledáte dárek pro právníka, advokátku, koncipienta nebo studenta práv? Kšiltovka mám capacitu má vyšitou ručně psanou hlášku, které rozumí jen ti, co znají lhůty, usnesení a kafe o půlnoci. Je to dárek, který pobaví celou kancelář a dá se nosit každý den.</p>
-  <h2>Hlášky, ze kterých vybírat</h2>
+  <h2 class="hwh"><span class="vh">Hlášky, ze kterých vybírat</span><span class="hw" aria-hidden="true"><img src="img/h/04e99b0945.svg" alt="" width="286" height="100"><img src="img/h/2f91c69cf4.svg" alt="" width="78" height="100"><img src="img/h/33e571ceb5.svg" alt="" width="310" height="100"><img src="img/h/372e2588dc.svg" alt="" width="291" height="100"></span></h2>
   <div class="cards">
-    <div class="card"><img src="img/q0-c7.jpg" alt="Kšiltovka s nápisem Lhůta běží. Já ne. – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3>Lhůta běží. Já ne.</h3><p>Pro všechny, kdo znají slovo „lhůta“ líp než slovo „dovolená“. Ideální pro koncipienty a advokáty.</p></div></div>
-    <div class="card"><img src="img/q1-c0.jpg" alt="Kšiltovka s nápisem In dubio pro kafe – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3>In dubio pro kafe</h3><p>Parafráze zásady in dubio pro reo. V pochybnostech rozhoduje kafe. Pro studenty práv ve zkouškovém i soudce po ránu.</p></div></div>
-    <div class="card"><img src="img/q2-c10.jpg" alt="Kšiltovka s nápisem Usnesení: jdu domů. – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3>Usnesení: jdu domů.</h3><p>Odůvodnění: je 18:30. Pro každého, kdo si konec pracovní doby musí rozhodnout sám.</p></div></div>
-    <div class="card"><img src="img/q3-c2.jpg" alt="Kšiltovka s nápisem To záleží. – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3>To záleží.</h3><p>Nejčastější odpověď každého právníka, teď vyšitá. Pro kolegy, kteří nikdy neřeknou jen ano nebo ne.</p></div></div>
+    <a class="card" href="index.html#q=0&amp;c=7"><img src="img/q0-c7.jpg" alt="Kšiltovka s nápisem Lhůta běží. Já ne. – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">Lhůta běží. Já ne.</span><span class="hw" aria-hidden="true"><img src="img/h/6bc1b34b7f.svg" alt="" width="224" height="100"><img src="img/h/e2c4ef9b0e.svg" alt="" width="155" height="100"><img src="img/h/d0a9d73e10.svg" alt="" width="86" height="100"><img src="img/h/71b284ca70.svg" alt="" width="97" height="100"></span></h3><p>Pro všechny, kdo znají slovo „lhůta“ líp než slovo „dovolená“. Ideální pro koncipienty a advokáty.</p><span class="go">Vybrat a rezervovat →</span></div></a>
+    <a class="card" href="index.html#q=1&amp;c=0"><img src="img/q1-c0.jpg" alt="Kšiltovka s nápisem In dubio pro kafe – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">In dubio pro kafe</span><span class="hw" aria-hidden="true"><img src="img/h/4cd74e788a.svg" alt="" width="54" height="100"><img src="img/h/174d00bdab.svg" alt="" width="199" height="100"><img src="img/h/b52b063cbe.svg" alt="" width="132" height="100"><img src="img/h/663cf5def7.svg" alt="" width="173" height="100"></span></h3><p>Parafráze zásady in dubio pro reo. V pochybnostech rozhoduje kafe. Pro studenty práv ve zkouškovém i soudce po ránu.</p><span class="go">Vybrat a rezervovat →</span></div></a>
+    <a class="card" href="index.html#q=2&amp;c=10"><img src="img/q2-c10.jpg" alt="Kšiltovka s nápisem Usnesení: jdu domů. – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">Usnesení: jdu domů.</span><span class="hw" aria-hidden="true"><img src="img/h/2b42b26ec8.svg" alt="" width="331" height="100"><img src="img/h/a372a16eb9.svg" alt="" width="126" height="100"><img src="img/h/9c9f48ccd1.svg" alt="" width="210" height="100"></span></h3><p>Odůvodnění: je 18:30. Pro každého, kdo si konec pracovní doby musí rozhodnout sám.</p><span class="go">Vybrat a rezervovat →</span></div></a>
+    <a class="card" href="index.html#q=3&amp;c=2"><img src="img/q3-c2.jpg" alt="Kšiltovka s nápisem To záleží. – dárek pro právníka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">To záleží.</span><span class="hw" aria-hidden="true"><img src="img/h/2f142961ef.svg" alt="" width="91" height="100"><img src="img/h/ed951808f2.svg" alt="" width="250" height="100"></span></h3><p>Nejčastější odpověď každého právníka, teď vyšitá. Pro kolegy, kteří nikdy neřeknou jen ano nebo ne.</p><span class="go">Vybrat a rezervovat →</span></div></a>
   </div>
-  <h2>Proč zrovna kšiltovka</h2>
+  <h2 class="hwh"><span class="vh">Proč zrovna kšiltovka</span><span class="hw" aria-hidden="true"><img src="img/h/6dde721b85.svg" alt="" width="180" height="100"><img src="img/h/2d0004fbb1.svg" alt="" width="282" height="100"><img src="img/h/3ccc17bafd.svg" alt="" width="383" height="100"></span></h2>
   <ul>
     <li>Každý nápis je ručně psaný a vyšitý bílou nití, žádný font z internetu.</li>
     <li>Vintage kšiltovka ze 100% předeprané bavlny 175 g/m², univerzální velikost s kovovým zapínáním.</li>

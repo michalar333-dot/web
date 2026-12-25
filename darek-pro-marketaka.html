@@ -32,11 +32,19 @@ p,ul{margin:0 0 10px}
 ul{padding-left:20px}
 .muted{color:var(--muted);font-size:14px}
 .back{display:inline-block;margin-bottom:24px;font:700 22px var(--hand);text-decoration:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hw img{height:1em;width:auto;vertical-align:top;margin:0 .26em .08em 0;display:inline-block}
+.hw img:last-child{margin-right:0}
+.hwh{line-height:1.08}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hw img{filter:invert(.94)}}
+:root[data-theme="dark"] .hw img{filter:invert(.94)}
 </style>
 <style>
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
-.card{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.card{display:block;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.card .go{display:inline-block;margin-top:8px;font:700 22px/1 var(--hand);border-bottom:1.5px solid currentColor}
+.card > img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
 .card div{padding:10px 12px}
 .card h3{font:700 26px/1.05 var(--hand);margin:0 0 4px}
 .card p{margin:0;font-size:15px;color:var(--muted)}
@@ -46,16 +54,16 @@ ul{padding-left:20px}
 <body>
 <main>
   <a class="back" href="index.html">← mám capacitu</a>
-  <h1>Dárek pro markeťáka</h1>
+  <h1 class="hwh"><span class="vh">Dárek pro markeťáka</span><span class="hw" aria-hidden="true"><img src="img/h/a98c97893e.svg" alt="" width="226" height="100"><img src="img/h/c573771ce8.svg" alt="" width="132" height="100"><img src="img/h/6c99673dbc.svg" alt="" width="431" height="100"></span></h1>
   <p>Hledáte dárek pro markeťáka, social media manažerku, copywritera nebo celý marketingový tým? Kšiltovka mám capacitu má vyšitou ručně psanou hlášku o kampaních, dosazích a souborech, které nikdy nejsou finální. Pobaví každého, kdo někdy čekal na schválení vizuálu.</p>
-  <h2>Hlášky, ze kterých vybírat</h2>
+  <h2 class="hwh"><span class="vh">Hlášky, ze kterých vybírat</span><span class="hw" aria-hidden="true"><img src="img/h/3d804a1207.svg" alt="" width="286" height="100"><img src="img/h/47bce21ecc.svg" alt="" width="78" height="100"><img src="img/h/fcfb1529cc.svg" alt="" width="310" height="100"><img src="img/h/3bf12db80f.svg" alt="" width="291" height="100"></span></h2>
   <div class="cards">
-    <div class="card"><img src="img/q4-c7.jpg" alt="Kšiltovka s nápisem Kampaň běží. Já taky. – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3>Kampaň běží. Já taky.</h3><p>Pro dny, kdy se spouští kampaň a kafe nestačí.</p></div></div>
-    <div class="card"><img src="img/q5-c0.jpg" alt="Kšiltovka s nápisem final_final_v7.pdf – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3>final_final_v7.pdf</h3><p>Pro každého, kdo ví, že žádný soubor není opravdu finální.</p></div></div>
-    <div class="card"><img src="img/q6-c10.jpg" alt="Kšiltovka s nápisem Dosah: 3 lidi a máma. – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3>Dosah: 3 lidi a máma.</h3><p>Pro markeťáky, kteří vědí, že organika je hlavně o víře. Mami, díky za lajk.</p></div></div>
-    <div class="card"><img src="img/q7-c2.jpg" alt="Kšiltovka s nápisem Algoritmus mě nemá rád. – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3>Algoritmus mě nemá rád.</h3><p>Pro social media manažery, kteří s algoritmem mají komplikovaný vztah.</p></div></div>
+    <a class="card" href="index.html#q=4&amp;c=7"><img src="img/q4-c7.jpg" alt="Kšiltovka s nápisem Kampaň běží. Já taky. – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">Kampaň běží. Já taky.</span><span class="hw" aria-hidden="true"><img src="img/h/6c7d3184f4.svg" alt="" width="288" height="100"><img src="img/h/b2ab2bb2da.svg" alt="" width="155" height="100"><img src="img/h/5d010d4b1b.svg" alt="" width="86" height="100"><img src="img/h/5aa60ce097.svg" alt="" width="202" height="100"></span></h3><p>Pro dny, kdy se spouští kampaň a kafe nestačí.</p><span class="go">Vybrat a rezervovat →</span></div></a>
+    <a class="card" href="index.html#q=5&amp;c=0"><img src="img/q5-c0.jpg" alt="Kšiltovka s nápisem final_final_v7.pdf – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">final_final_v7.pdf</span><span class="hw" aria-hidden="true"><img src="img/h/875fc8c0ae.svg" alt="" width="712" height="100"></span></h3><p>Pro každého, kdo ví, že žádný soubor není opravdu finální.</p><span class="go">Vybrat a rezervovat →</span></div></a>
+    <a class="card" href="index.html#q=6&amp;c=10"><img src="img/q6-c10.jpg" alt="Kšiltovka s nápisem Dosah: 3 lidi a máma. – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">Dosah: 3 lidi a máma.</span><span class="hw" aria-hidden="true"><img src="img/h/686dd8ae66.svg" alt="" width="252" height="100"><img src="img/h/5017aff5ab.svg" alt="" width="35" height="100"><img src="img/h/f745040071.svg" alt="" width="113" height="100"><img src="img/h/17c182f0d5.svg" alt="" width="46" height="100"><img src="img/h/9dfe638203.svg" alt="" width="225" height="100"></span></h3><p>Pro markeťáky, kteří vědí, že organika je hlavně o víře. Mami, díky za lajk.</p><span class="go">Vybrat a rezervovat →</span></div></a>
+    <a class="card" href="index.html#q=7&amp;c=2"><img src="img/q7-c2.jpg" alt="Kšiltovka s nápisem Algoritmus mě nemá rád. – dárek pro markeťáka" loading="lazy" width="760" height="675"><div><h3 class="hwh"><span class="vh">Algoritmus mě nemá rád.</span><span class="hw" aria-hidden="true"><img src="img/h/ae21f07210.svg" alt="" width="438" height="100"><img src="img/h/568f2f9ca6.svg" alt="" width="87" height="100"><img src="img/h/1a49062ce7.svg" alt="" width="187" height="100"><img src="img/h/7433f819ff.svg" alt="" width="156" height="100"></span></h3><p>Pro social media manažery, kteří s algoritmem mají komplikovaný vztah.</p><span class="go">Vybrat a rezervovat →</span></div></a>
   </div>
-  <h2>Proč zrovna kšiltovka</h2>
+  <h2 class="hwh"><span class="vh">Proč zrovna kšiltovka</span><span class="hw" aria-hidden="true"><img src="img/h/65d6f13985.svg" alt="" width="180" height="100"><img src="img/h/a2569a0ea9.svg" alt="" width="282" height="100"><img src="img/h/0a10e82e58.svg" alt="" width="383" height="100"></span></h2>
   <ul>
     <li>Každý nápis je ručně psaný a vyšitý bílou nití, žádný font z internetu.</li>
     <li>Vintage kšiltovka ze 100% předeprané bavlny 175 g/m², univerzální velikost s kovovým zapínáním.</li>
