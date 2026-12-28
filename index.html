@@ -60,6 +60,22 @@ h1,h2,h3{text-wrap:balance;margin:0;line-height:1.05;font-family:var(--hand);fon
 .top nav{display:flex;gap:22px;font:700 24px var(--hand)}
 .top nav a{color:var(--muted);text-decoration:none}
 .top nav a:hover{color:var(--ink)}
+.menu-btn{display:none;appearance:none;background:none;border:1.5px solid var(--ink);border-radius:12px;width:46px;height:42px;padding:0;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:var(--ink)}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
+.drawer-bg{position:fixed;inset:0;background:rgba(20,20,20,.38);z-index:90;opacity:0;transition:opacity .2s}
+.drawer-bg.on{opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(84vw,330px);background:var(--paper);z-index:100;transform:translateX(102%);transition:transform .25s ease;display:flex;flex-direction:column;padding:18px 22px 26px;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,0,0,.12);visibility:hidden}
+.drawer.open{transform:none;visibility:visible}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.drawer-title{font:700 26px var(--hand)}
+.drawer-x{appearance:none;background:none;border:0;font:400 34px/1 var(--sans);color:var(--ink);cursor:pointer;padding:4px 6px}
+.drawer-nav{display:flex;flex-direction:column}
+.drawer-nav a{font:700 30px/1.1 var(--hand);color:var(--ink);text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line)}
+.drawer-more{display:flex;flex-direction:column;gap:8px;margin:18px 0 20px}
+.drawer-more a{color:var(--muted);text-decoration:none;font-size:15px}
+.drawer-cta{align-self:flex-start}
+.drawer-ig{margin-top:16px;color:var(--muted);font-size:14px}
+body.locked{overflow:hidden}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding-block:28px 56px}
@@ -226,6 +242,10 @@ footer .hand{font-size:30px;color:var(--ink)}
   .steps{grid-template-columns:minmax(0,1fr)}
   .preview{position:static}
   .top nav{display:none}
+  .menu-btn{display:flex}
+  .top{position:sticky;top:0;z-index:80;background:var(--paper);padding-block:10px}
+  html{scroll-padding-top:72px}
+  .top .mini svg{width:38px;height:38px}
 }
 @media (prefers-reduced-motion:no-preference){
   .cap-fill{transition:fill .25s ease}
@@ -250,7 +270,33 @@ footer .hand{font-size:30px;color:var(--ink)}
       <a href="#faq">Otázky</a>
       <a data-umami-event="Instagram profil" href="https://www.instagram.com/mamcapacitu.cz/" target="_blank" rel="noopener">Instagram</a>
     </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Otevřít nabídku" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
   </header>
+  <div class="drawer-bg" id="drawerBg" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Nabídka" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-title">mám capacitu</span>
+      <button class="drawer-x" id="drawerX" type="button" aria-label="Zavřít nabídku">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#vyber">Vybrat čepici</a>
+      <a href="#kstiltovka">Co dostaneš</a>
+      <a href="#darky">Dárky</a>
+      <a href="#o-mne">O mně</a>
+      <a href="#na-miru">Merch na míru</a>
+      <a href="#rezervace">Rezervace</a>
+      <a href="#faq">Otázky</a>
+    </nav>
+    <div class="drawer-more">
+      <a href="darek-pro-pravnika.html">Dárek pro právníka</a>
+      <a href="darek-pro-marketaka.html">Dárek pro markeťáka</a>
+      <a href="darek-pro-pejskare.html">Dárek pro pejskaře</a>
+    </div>
+    <a class="btn drawer-cta" href="#vyber">Vybrat hlášku</a>
+    <a class="drawer-ig" data-umami-event="Instagram profil" href="https://www.instagram.com/mamcapacitu.cz/" target="_blank" rel="noopener">Instagram @mamcapacitu.cz</a>
+  </aside>
 
   <div class="hero" id="top">
     <div class="logo-big logo-slot" role="img" aria-label="Logo mám capacitu"></div>
@@ -652,6 +698,17 @@ footer .hand{font-size:30px;color:var(--ink)}
     b.addEventListener("click", () => { state.q=i; render(); });
     qWrap.appendChild(b);
   });
+  // mobilní boční nabídka
+  (function(){
+    const btn=$("menuBtn"), dr=$("drawer"), bg=$("drawerBg");
+    const open=()=>{ bg.hidden=false; requestAnimationFrame(()=>bg.classList.add("on")); dr.classList.add("open"); dr.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.body.classList.add("locked"); $("drawerX").focus(); };
+    const close=()=>{ bg.classList.remove("on"); dr.classList.remove("open"); dr.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.body.classList.remove("locked"); setTimeout(()=>{ bg.hidden=true; },220); };
+    btn.addEventListener("click", open);
+    $("drawerX").addEventListener("click", ()=>{ close(); btn.focus(); });
+    bg.addEventListener("click", close);
+    dr.querySelectorAll("a").forEach(a=>a.addEventListener("click", close));
+    document.addEventListener("keydown", e=>{ if (e.key==="Escape" && dr.classList.contains("open")) { close(); btn.focus(); } });
+  })();
   // Umami: měření akcí (bez osobních údajů)
   const track = (n, d) => { try { if (window.umami) umami.track(n, d); } catch(e) {} };
   // roles
